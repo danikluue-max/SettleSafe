@@ -1,0 +1,4 @@
+# NEVER commit key files. Fresh test keypairs only, mode 600.
+*.key
+!.gitignore
+!README.md

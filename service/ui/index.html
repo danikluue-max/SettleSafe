@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SettleSafe — Milestone escrow over HSP · HSK Testnet 133</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SettleSafe</h1>
+      <p>Milestone escrow over HSP · Agent-to-agent payments</p>
+    </div>
+  </div>
+  <div class="net" id="netBadge">
+    <span class="dot" id="coordDot" title="Local HSP Coordinator stub"></span>
+    <span id="netText">HSK Testnet · chain 133</span>
+    <span class="sep">·</span>
+    <span id="blockText">block …</span>
+    <span class="sep">·</span>
+    <span id="jobsText">… jobs</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ================= CHAT / AGENTS ================= -->
+  <section class="panel chat-panel">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-role="buyer" role="tab">🛒 Buyer — Hire</button>
+      <button class="tab" data-role="seller" role="tab">📦 Seller — Deliver</button>
+      <button class="tab" data-role="verifier" role="tab">✅ Verifier — Check</button>
+    </div>
+
+    <div id="transcript" class="transcript" aria-live="polite"></div>
+
+    <!-- BUYER -->
+    <form id="form-buyer" class="role-form">
+      <label class="field">
+        <span>Hire request (chat)</span>
+        <input id="hireText" type="text" autocomplete="off"
+          placeholder="hire seller to write a 300-word research note on HSK testnet USDC, 2 milestones of 1 mUSDC each">
+      </label>
+      <div class="row2">
+        <label class="field"><span>Milestones</span>
+          <input id="hireCount" type="number" min="1" max="5" value="2">
+        </label>
+        <label class="field"><span>mUSDC per milestone</span>
+          <input id="hireAmount" type="number" min="0.000001" max="1000" step="any" value="1">
+        </label>
+      </div>
+      <label class="field"><span>Milestone criteria (one per line — what “done” means)</span>
+        <textarea id="hireCriteria" rows="3">Milestone 1: 300-word research note on HSK testnet USDC, sources cited, Conclusion section
+Milestone 2: comparison of HSK testnet 133 and Ethereum Sepolia (explorer, faucet, USDC), Conclusion section</textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn primary" id="hireBtn">Send hire request →</button>
+        <button type="button" class="btn ghost" id="hirePreset">Demo job preset</button>
+      </div>
+      <p class="hint">Buyer signs an EIP-712 HSP mandate, registers it with the local Coordinator, then creates the job and funds the escrow on-chain. Funds lock <b>before</b> work starts.</p>
+    </form>
+
+    <!-- SELLER -->
+    <form id="form-seller" class="role-form hidden">
+      <label class="field"><span>Job (funded milestones only)</span>
+        <select id="deliverJob"></select>
+      </label>
+      <label class="field"><span>Milestone</span>
+        <select id="deliverMilestone"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="deliverGarbage">
+        <span>Deliver an <b>empty artifact</b> instead (failure-path demo — verifier will REJECT and the buyer gets refunded)</span>
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn primary" id="deliverBtn">Submit delivery on-chain →</button>
+      </div>
+      <p class="hint">Seller writes a deterministic research-note artifact and submits its keccak256 deliveryHash to the escrow. The artifact itself stays off-chain; only its hash is on-chain.</p>
+      <div id="deliverPreview" class="preview hidden"></div>
+    </form>
+
+    <!-- VERIFIER -->
+    <form id="form-verifier" class="role-form hidden">
+      <label class="field"><span>Job (delivered milestones only)</span>
+        <select id="verifyJob"></select>
+      </label>
+      <label class="field"><span>Milestone</span>
+        <select id="verifyMilestone"></select>
+      </label>
+      <label class="field"><span>Delivery artifact to check</span>
+        <select id="verifyArtifact"></select>
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn primary" id="verifyBtn">Run independent verification →</button>
+      </div>
+      <p class="hint">Verifier reads <b>only</b> the artifact + the milestone criteria — no shared state with buyer/seller. ACCEPT releases the funds to the seller; REJECT refunds the buyer. The decision + rationale hash go on-chain.</p>
+      <div id="artifactPreview" class="preview hidden"></div>
+    </form>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="panel dash-panel">
+    <div class="dash-head">
+      <h2>Live jobs &amp; receipts <span class="live">● live from chain 133</span></h2>
+      <button class="btn ghost small" id="refreshBtn">↻ Refresh</button>
+    </div>
+    <div id="balances" class="balances"></div>
+    <div id="jobs" class="jobs"><p class="muted">Loading on-chain jobs…</p></div>
+    <p class="fineprint">
+      Statuses are read live from MilestoneEscrow via viem — nothing here is hardcoded.
+      Escrow <a id="escrowLink" href="#" target="_blank" rel="noopener">…</a> ·
+      ReceiptRegistry <a id="registryLink" href="#" target="_blank" rel="noopener">…</a> ·
+      MockUSDC <a id="usdcLink" href="#" target="_blank" rel="noopener">…</a><br>
+      Honest note: the HSP Coordinator here is a <b>local stub</b> (organizer QA is Sepolia-pinned + IP-allowlist, unreachable from this sandbox) and the settlement token is team-deployed <b>mock USDC</b> on testnet. No real funds, no mainnet.
+    </p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

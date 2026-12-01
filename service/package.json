@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "viem": "^2.58.8"
+  },
+  "description": "SettleSafe \u2014 milestone escrow over HSP (HSK Chain Horizon Hackathon Track 2). HSP-compatible local adapter; NOT a live Coordinator integration.",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "settlesafe-service",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "buyer": "node dist/agents/buyer.js",
+    "coordinator": "node dist/hsp/coordinator-server.js",
+    "demo": "node dist/run-demo.js",
+    "demo:onchain": "SETTLESAFE_ONCHAIN=1 node dist/run-demo.js",
+    "seller": "node dist/agents/seller.js",
+    "test": "tsc && node --test dist/tests/*.test.js",
+    "verifier": "node dist/agents/verifier.js",
+    "ui": "node dist/ui-server.js",
+    "ui:onchain": "SETTLESAFE_ONCHAIN=1 SETTLESAFE_COORDINATOR_MODE=http MILESTONE_ESCROW_ADDRESS=0x52daF1D7bf0F92A35005627aC7aC169b5F2d528e RECEIPT_REGISTRY_ADDRESS=0xFbeFC2a49C838f7e91B7b40Bee96CC3423D5AB02 MOCK_USDC_ADDRESS=0x65409569FA7cdbF5CDceb8462FEc1C0AF5858F36 node dist/ui-server.js"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

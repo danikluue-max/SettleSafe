@@ -274,8 +274,12 @@ async function doDeliver(ev) {
     });
     addMsg('seller', 'Seller agent', `<p>✅ Artifact written (<code>${esc(r.artifactPath)}</code>) — deliveryHash <code>${esc(r.deliveryHash)}</code></p><p>${r.txHash ? txLink(r.txHash, 'submitDelivery ↗') : 'submitted off-chain (no tx)'}</p>`);
     addMsg('system', 'System', `Milestone ${milestone + 1} is now <b>DELIVERED</b> — the verifier can check it. Switch to the Verifier tab.`);
-    await refreshAll();
+    // Load artifacts FIRST so the verifier dropdown is built from the fresh
+    // list (incl. the artifact just written). refreshAll() before
+    // loadArtifacts() let the auto-guess fall back to a stale first file
+    // (e.g. an empty demo artifact) and wrongly REJECT a valid delivery.
     await loadArtifacts();
+    await refreshAll();
   } catch (e) { errMsg('Seller agent', e); }
   setBusy(false);
 }

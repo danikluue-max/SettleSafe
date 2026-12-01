@@ -1,0 +1,48 @@
+# SettleSafe demo narration — FINAL (English, voice: Miles avocado_v2:miles, speed 90)
+# Anchors are piece indices in edit.py (piece starts computed from actual
+# intermediate durations). Measured clip durations in edit run 2 (see manifest).
+# Honest-note line included (no live-HSP claim).
+
+[title — piece 0, title card]
+SettleSafe. Milestone escrow for agent-to-agent payments.
+
+[intro — piece 1, UI intro]
+When one AI agent hires another, who checks the work before the money moves?
+Today, payment comes first, and trust is assumed. SettleSafe turns that around.
+
+[hire — piece 3, hire tx confirming]
+A buyer agent hires a seller in plain chat. It signs an HSP payment mandate,
+then locks the funds in escrow — before any work starts.
+The seller cannot be paid until the work is verified.
+
+[deliver_m1 — piece 6, deliver M1 tx]
+The seller delivers its work. Only a hash of the delivery goes on chain.
+
+[verify_m1 — piece 7, verifier tab + verify M1 tx]
+An independent verifier agent checks the delivery against the milestone criteria.
+Five checks, no shared state with buyer or seller. It accepts —
+and the first milestone is released to the seller.
+
+[m2_settled — piece 10, seller M2 tab]
+Milestone two goes the same way. When every milestone is accepted, the job settles —
+and each release is recorded as an on-chain receipt, verifiable by anyone.
+
+[settled_short — piece 15, dashboard settled hold]
+Job settled. Two receipts, on chain.
+
+[fail — piece 16, failure-path title card]
+But what if the delivery is empty? The same verifier, the same checks: it rejects —
+and the buyer is refunded automatically, on chain.
+No dispute, no chase, no trust required.
+
+[bridge — piece 20, verifier tab, empty artifact selected]
+The empty artifact is delivered. Now the verifier checks it.
+
+[bridge — piece 12, M2 delivered, verifier tab]
+Same flow for milestone two — deliver, then verify.
+
+[outro — piece 23, reject hold + dashboard proof + end card]
+SettleSafe runs live on the HSK testnet. One honest note: the HSP coordinator here
+is a local, protocol-compatible adapter, because the organizer's QA sandbox is
+allowlist-gated. The escrow, the verifier, and every receipt are real, on chain,
+and verifiable.
